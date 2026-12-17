@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vee by VaneezaU</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#fff;color:#111}
+.top{background:#111;color:#fff;text-align:center;padding:10px;font-size:12px;letter-spacing:1px}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 6%;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:20}
+.menu{display:none;font-size:28px;background:none;border:0;cursor:pointer}
+.logo{text-align:center;cursor:pointer;line-height:1}
+.logo b{font-family:Georgia;font-size:42px;color:#b8860b}
+.logo span{display:block;font-size:11px;letter-spacing:3px}
+.deskNav{display:flex;gap:22px}
+.deskNav a{cursor:pointer;font-size:13px;letter-spacing:1px;color:#111;text-decoration:none}
+.deskNav a:hover{color:#b8860b}
+.icons{font-size:24px;display:flex;gap:18px}
+.icons span{cursor:pointer;position:relative}
+.cnt{position:absolute;top:-8px;right:-12px;background:#111;color:#fff;font-size:11px;width:19px;height:19px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+nav{position:fixed;top:0;left:-300px;width:280px;height:100%;background:#fff;z-index:60;padding:25px;transition:.3s}
+nav.open{left:0}
+.close{float:right;font-size:28px;border:0;background:none;cursor:pointer}
+nav a{display:block;padding:16px 0;color:#111;letter-spacing:2px;border-bottom:1px solid #eee;cursor:pointer;text-decoration:none}
+.slider{position:relative;width:100%;height:520px;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s}
+.slide.active{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slideTxt{position:absolute;left:6%;bottom:70px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.slideTxt h1{font-family:Georgia;font-size:52px;line-height:1.1}
+.slideTxt p{margin:12px 0 18px;font-size:16px;letter-spacing:1px}
+.slideTxt button{background:#fff;color:#111;border:0;padding:14px 28px;cursor:pointer;letter-spacing:1px;font-weight:bold}
+.dots{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.6);cursor:pointer}
+.dot.on{background:#fff}
+.sec{padding:50px 6%;text-align:center}
+.sec h2{letter-spacing:3px;font-weight:400;margin-bottom:8px}
+.sec .sub{color:#777;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+.cat{position:relative;cursor:pointer}
+.cat img{width:100%;height:360px;object-fit:cover;display:block}
+.cat div{position:absolute;left:18px;bottom:20px;color:#fff;text-align:left;background:rgba(0,0,0,.45);padding:10px 14px}
+.cat h3{font-size:26px}
+.card{text-align:left;cursor:pointer;display:flex;flex-direction:column;background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;height:100%}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#f7ead0;flex-shrink:0}
+.card .info{padding:12px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:13px;margin:0;min-height:32px;line-height:1.4;font-weight:400}
+.pr{font-weight:bold;margin:8px 0}
+.tag{background:#e74c3c;color:#fff;font-size:11px;padding:3px 7px;margin-left:5px;border-radius:3px;white-space:nowrap}
+.sold{background:#111;color:#fff;font-size:11px;padding:3px 7px;margin-left:5px;border-radius:3px;white-space:nowrap}
+.add{width:100%;background:#fff;border:1px solid #111;padding:12px;cursor:pointer;margin-top:auto;border-radius:8px}
+.add:hover{background:#111;color:#fff}
+.add:disabled{background:#ccc;color:#666;cursor:not-allowed;border-color:#ccc}
+.page{display:none}.active{display:block}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center;padding:40px 6%;background:#faf6ee}
+.feat h3{margin:10px 0 8px;letter-spacing:1px}.feat p{color:#666;font-size:14px;line-height:1.6}
+#drawer{position:fixed;top:0;right:-390px;width:360px;max-width:92vw;height:100%;background:#fff;z-index:70;padding:25px;transition:.3s;overflow:auto}
+#drawer.open{right:0}
+.citem{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:12px 0}
+.rm{color:red;border:0;background:none;cursor:pointer}
+.chk{width:100%;background:#111;color:#fff;border:0;padding:15px;margin-top:15px;cursor:pointer}
+#sbar{display:none;padding:15px 6%;border-bottom:1px solid #eee;position:relative}
+#sbar input{width:100%;padding:13px;border:1px solid #ddd;padding-right:45px}
+#sbar .x{position:absolute;right:8%;top:22px;font-size:24px;cursor:pointer;border:0;background:none}
+.hero2{padding:70px 6%;background:#111;color:#fff;text-align:center}.hero2 p{color:#d4af37;margin-top:10px}
+.wrap{padding:40px 6%;max-width:700px;margin:auto}
+form{border:1px solid #eee;border-radius:15px;padding:25px}
+input,select,textarea{width:100%;padding:13px;margin-bottom:13px;border:1px solid #ddd;border-radius:10px}
+.btn{width:100%;background:#111;color:#fff;border:0;padding:14px;border-radius:25px;cursor:pointer}
+.btn:disabled{background:#999}
+.pdetail{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:30px 6%;text-align:left;max-width:1100px;margin:auto}
+.dSlider{position:relative;width:100%;height:520px;overflow:hidden;border-radius:12px;background:#f5f5f5;touch-action:pan-y}
+.dSlider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;pointer-events:none}
+.dSlider img.on{opacity:1}
+.dDots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:2}
+.dDots span{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.7);cursor:pointer;border:1px solid #999}
+.dDots span.on{background:#111}
+.dArrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);border:0;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer;z-index:2}
+.dArrow.l{left:10px}.dArrow.r{right:10px}
+.dLabel{text-align:center;font-size:13px;color:#888;margin-top:10px}
+.pdetail h1{font-size:28px;letter-spacing:1px}.pdetail .ppr{font-size:22px;font-weight:bold;margin:12px 0}
+.pdetail p{color:#555;line-height:1.7;margin:10px 0}
+.optLabel{font-weight:bold;margin:18px 0 8px;letter-spacing:1px;font-size:13px}
+.sizes{display:flex;gap:10px;flex-wrap:wrap}
+.sizeBtn{padding:11px 18px;border:1px solid #111;background:#fff;cursor:pointer;border-radius:8px}
+.sizeBtn.on{background:#111;color:#fff}
+.sizeBtn.out{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.colors{display:flex;gap:12px;flex-wrap:wrap}
+.colorBtn{width:42px;height:42px;border-radius:50%;cursor:pointer;border:3px solid transparent;margin:auto}
+.colorBtn.on{border-color:#111;outline:2px solid #b8860b}
+.backBtn{background:none;border:0;cursor:pointer;font-size:15px;margin:15px 6%;color:#111}
+#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:12px 22px;border-radius:25px;font-size:14px;z-index:999;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.float{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:999}
+.float a{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-size:28px}
+.wa{background:#25D366}.ml{background:#EA4335}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;overflow:auto;padding:20px}
+.box{background:#fff;max-width:480px;margin:30px auto;border-radius:15px;padding:25px;position:relative}
+.box h2{text-align:center;margin-bottom:18px}
+#tbox{display:none;text-align:center}
+.tok{font-size:28px;font-weight:bold;color:#b8860b;border:2px dashed #b8860b;padding:15px;margin:15px 0}
+.rec{border:1px solid #eee;padding:15px;line-height:1.8;text-align:left;font-size:14px}
+footer{background:#111;color:#fff;padding:45px 6% 30px;text-align:center}
+.footLinks{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.footLinks a{cursor:pointer;color:#fff;font-size:14px;letter-spacing:1px}
+.aboutGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px;margin:25px auto;text-align:center}
+.aboutCard{background:#fff;border:1px solid #eee;border-radius:15px;padding:28px 20px}
+.aboutCard .ic{font-size:36px;margin-bottom:12px}.aboutCard h3{letter-spacing:1px;font-size:15px;margin-bottom:10px}
+.aboutCard p{color:#666;font-size:14px;line-height:1.7}
+.journeyNum{width:48px;height:48px;background:#b8860b;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;margin:0 auto 12px}
+.quoteSec{background:#111;color:#fff;padding:50px 6%;text-align:center}
+.quoteSec h2{font-family:Georgia;font-weight:400;line-height:1.5;font-size:26px}
+.quoteSec p{color:#d4af37;letter-spacing:2px;margin:15px 0}
+.quoteSec button{background:#d4af37;color:#111;border:0;padding:14px 32px;border-radius:25px;font-weight:bold;cursor:pointer;letter-spacing:1px}
+.colorWrap{text-align:center;font-size:11px;min-width:52px}
+.colorBtn.out{opacity:.25;position:relative;cursor:not-allowed}
+.colorBtn.out:after{content:"✕";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:red;font-size:24px;font-weight:bold}
+.womenCats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#advanceBox{display:none;background:#e8f8ee;border:1px solid #25D366;border-radius:12px;padding:15px;margin-bottom:13px;line-height:1.8}
+#advanceBox b{font-size:18px}
+#shotPrev{width:100%;max-height:260px;object-fit:contain;border-radius:10px;margin-top:8px;display:none}
+@media(max-width:900px){.menu{display:block}.deskNav{display:none}.grid{grid-template-columns:1fr 1fr}.womenCats{grid-template-columns:1fr}.cat img{height:250px}.logo b{font-size:32px}.slider{height:380px}.slideTxt h1{font-size:34px}.feat{grid-template-columns:1fr}.pdetail{grid-template-columns:1fr;padding:20px 5%}.dSlider{height:430px}.aboutGrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<div class="top">DELIVERY: KARACHI Rs. 200 • OUTSIDE KARACHI Rs. 400</div>
+<header>
+<button class="menu" onclick="toggleMenu()">☰</button>
+<div class="deskNav"><a onclick="showPage('home')">HOME</a><a onclick="showPage('newarrival')">NEW ARRIVAL</a><a onclick="showPage('women')">WOMEN</a><a onclick="showPage('men')">MEN</a><a onclick="showPage('kids')">KIDS</a><a onclick="showPage('contact')">CONTACT</a></div>
+<div class="logo" onclick="showPage('home')"><b>VE</b><span>by VaneezaU</span></div>
+<div class="icons"><span onclick="toggleSearch()">🔍</span><span onclick="openCart()">👜<span class="cnt" id="count">0</span></span></div>
+</header>
+<div id="sbar"><input id="searchInput" placeholder="SEARCH FOR... e.g. Women, Men, Kids, Dress" oninput="searchProducts()"><button class="x" onclick="clearSearch()">×</button></div>
+<nav id="nav"><button class="close" onclick="toggleMenu()">×</button><div style="margin-top:35px">
+<a onclick="showPage('home')">HOME ›</a><a onclick="showPage('newarrival')">NEW ARRIVAL ›</a><a onclick="showPage('women')">WOMEN ›</a><a onclick="showPage('men')">MEN ›</a><a onclick="showPage('kids')">KIDS ›</a><a onclick="showPage('contact')">CONTACT US ›</a><a onclick="showPage('about')">ABOUT US ›</a><a onclick="showPage('privacy')">PRIVACY POLICY ›</a><a onclick="showPage('terms')">TERMS & CONDITIONS ›</a><a onclick="showPage('newarrival')" style="color:red">SALE ›</a>
+</div></nav>
+<div id="drawer"><button class="close" onclick="closeCart()">×</button><h2>CART</h2><div id="cartItems" style="margin-top:20px"><p>YOUR CART IS EMPTY</p></div><h3 style="margin-top:15px">Dresses Total: Rs. <span id="total">0</span></h3><p style="color:#777;font-size:13px;margin-top:6px">Delivery charges checkout par city ke hisab se lagenge.<br>Karachi Rs. 200 • Outside Karachi Rs. 400</p><button class="chk" onclick="openOrderForm()">CHECKOUT</button></div>
+<div id="modal"><div class="box"><button class="close" onclick="closeOrderForm()">×</button>
+<form id="orderForm" onsubmit="confirmOrder(event)" style="border:0;padding:0"><h2>ORDER FORM</h2>
+<input id="oname" required placeholder="Full Name *"><input id="ophone" required placeholder="Mobile Number *"><input id="oemail" type="email" placeholder="Email (optional)"><textarea id="oaddress" required rows="2" placeholder="Complete Address *"></textarea><input id="ocity" required placeholder="City * e.g. Karachi" oninput="updateOrderSummary()">
+<select id="opayment" onchange="paymentChanged()"><option>Cash on Delivery</option><option>Advance Payment</option></select>
+<div id="advanceBox">
+<div style="text-align:center">💚 <b>Easypaisa</b></div>
+<div>Number: <b>03032926883</b></div>
+<div>Account Name: <b>Wanezah Wanezah</b></div>
+<div style="color:#555;font-size:14px">Neeche wale Total ke paise is number par bhejen, phir screenshot yahan lagayen. Screenshot ke baghair order confirm nahi hoga.</div>
+<label style="font-weight:bold;display:block;margin:10px 0 6px">PAYMENT SCREENSHOT *</label>
+<input id="oshot" type="file" accept="image/*" onchange="previewShot(this)" style="margin-bottom:0">
+<img id="shotPrev">
+</div>
+<div id="orderSummary" style="background:#faf6ee;padding:12px;margin-bottom:12px;line-height:1.8"></div><button class="btn" id="confirmBtn" type="submit">CONFIRM ORDER</button></form>
+<div id="tbox"><div style="font-size:50px">🎉</div><h2>THANK YOU!</h2><p>Your order has been confirmed.<br>Please save your token number:</p><div class="tok" id="tokenNo"></div><div class="rec" id="receipt"></div><p>We will contact you soon.</p><button class="btn" style="margin-top:15px" onclick="closeOrderForm()">OK</button></div>
+</div></div>
+
+<main id="home" class="page active">
+<div class="slider" id="slider">
+<div class="slide active"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600"><div class="slideTxt"><h1>Winter Classics<br>Endless Elegance</h1><p>New Winter Collection 2026 is Live</p><button onclick="showPage('newarrival')">SHOP NEW ARRIVAL →</button></div></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600"><div class="slideTxt"><h1>Elegance In<br>Every Thread</h1><p>Premium Stitching • Embroidery • Custom Design</p><button onclick="showPage('women')">SHOP WOMEN →</button></div></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=1600"><div class="slideTxt"><h1>Nationwide<br>Delivery</h1><p>Cash on Delivery Available All Over Pakistan</p><button onclick="showPage('men')">SHOP MEN →</button></div></div>
+<div class="dots"><span class="dot on" onclick="goSlide(0)"></span><span class="dot" onclick="goSlide(1)"></span><span class="dot" onclick="goSlide(2)"></span></div>
+</div>
+<section class="sec"><h2>WINTER CLASSICS, ENDLESS ELEGANCE</h2><p class="sub">Shop by Category - Handcrafted with Love by Vaneeza</p>
+<div class="grid">
+<div class="cat" onclick="showPage('women')"><img src="https://i.pinimg.com/736x/9a/83/a9/9a83a9aba30c920ea937f5aa65e79588.jpg"><div><h3>WOMEN</h3><p>SHOP NOW</p></div></div>
+<div class="cat" onclick="showPage('men')"><img src="https://i.pinimg.com/736x/8f/ad/3d/8fad3d3b68147b301650d5b6d6af104e.jpg"><div><h3>MEN</h3><p>SHOP NOW</p></div></div>
+<div class="cat" onclick="showPage('kids')"><img src="https://i.pinimg.com/736x/bb/e3/4c/bbe34c9cb6b00f6e807fd513e9b86e70.jpg"><div><h3>KIDS</h3><p>SHOP NOW</p></div></div>
+<div class="cat" onclick="showPage('newarrival')"><img src="https://i.pinimg.com/736x/c2/55/1d/c2551de1be9bede57b1463410c8da089.jpg"><div><h3>NEW ARRIVAL</h3><p>SHOP NOW</p></div></div>
+</div></section>
+<section class="sec"><h2>NEW IN</h2><p class="sub">Fresh Designs - Just Arrived - Tap Any Dress to See Details</p><div class="grid" id="homeGrid"></div></section>
+<div class="feat">
+<div><div style="font-size:36px">✂️</div><h3>PROFESSIONAL STITCHING</h3><p>Har dress expert karigar se perfect fitting ke sath silwaya jata hai. Quality hi hamari pehchan hai.</p></div>
+<div><div style="font-size:36px">🧵</div><h3>EMBROIDERY & CUSTOM DESIGN</h3><p>Apni pasand ka design, colour aur size batayen - hum apke liye custom dress banayenge.</p></div>
+<div><div style="font-size:36px">🚚</div><h3>NATIONWIDE DELIVERY</h3><p>Poore Pakistan me Cash on Delivery. Karachi delivery Rs. 200, Karachi se bahar Rs. 400.</p></div>
+</div></main>
+
+<main id="searchPage" class="page"><section class="sec"><h2>SEARCH RESULTS</h2><p class="sub" id="searchText"></p><div class="grid" id="searchGrid"></div><button class="btn" style="max-width:250px;margin:30px auto" onclick="clearSearch()">CLEAR SEARCH</button></section></main>
+<main id="newarrival" class="page"><section class="sec"><h2>NEW ARRIVAL</h2><p class="sub">Latest Collection - Limited Stock - Tap Any Dress</p><div class="grid" id="newGrid"></div></section></main>
+
+<main id="women" class="page">
+<section class="sec" id="womenCatSec"><h2>WOMEN</h2><p class="sub">Select Category</p>
+<div class="womenCats">
+<div class="cat" onclick="openWomenType('kurti')"><img src="https://i.pinimg.com/736x/86/4d/97/864d9742fbd2585e52cc0225c6a018a7.jpg"><div><h3>KURTI</h3><p>SHOP NOW →</p></div></div>
+<div class="cat" onclick="openWomenType('2piece')"><img src="https://i.pinimg.com/736x/68/b1/41/68b141091d4034a6a0106d8aa82a4a4c.jpg"><div><h3>2 PIECE</h3><p>SHOP NOW →</p></div></div>
+<div class="cat" onclick="openWomenType('3piece')"><img src="https://i.pinimg.com/1200x/c3/85/c6/c385c6bead7c6b4b8d5c5d2859cd84cd.jpg"><div><h3>3 PIECE</h3><p>SHOP NOW →</p></div></div>
+</div></section>
+<section class="sec" id="womenListSec" style="display:none">
+<button class="backBtn" style="margin:0 0 20px" onclick="showWomenCats()">← BACK TO WOMEN</button>
+<h2 id="womenTypeTitle">KURTI</h2><p class="sub">Tap Any Dress to See Details</p>
+<div class="grid" id="womenGrid"></div></section>
+</main>
+
+<main id="men" class="page"><section class="sec"><h2>MEN</h2><p class="sub">Premium Dresses for Him - Tap Any Dress</p><div class="grid" id="menGrid"></div></section></main>
+<main id="kids" class="page"><section class="sec"><h2>KIDS</h2><p class="sub">Cute & Comfortable for Kids - Tap Any Dress</p><div class="grid" id="kidsGrid"></div></section></main>
+
+<main id="detail" class="page"><button class="backBtn" onclick="goBack()">← BACK</button>
+<div class="pdetail"><div>
+<div class="dSlider" id="dSlider"><img id="dImg1" src="" class="on"><img id="dImg2" src=""><button class="dArrow l" onclick="prevDetailImg()">‹</button><button class="dArrow r" onclick="nextDetailImg()">›</button><div class="dDots"><span id="dd0" class="on" onclick="setDetailImg(0)"></span><span id="dd1" onclick="setDetailImg(1)"></span></div></div>
+<p class="dLabel" id="dImgLabel">1 / 2 - Complete Look - Swipe for Closer Look →</p></div>
+<div><h1 id="dName"></h1><div class="ppr" id="dPrice">Rs. 2000</div><p id="dDesc"></p>
+<div class="optLabel"><span id="sizeLabel">SELECT SIZE:</span> <span id="sizePriceNote" style="font-weight:400;color:#888"></span></div><div class="sizes" id="dSizes"></div>
+<div class="optLabel">SELECT COLOUR:</div><div class="colors" id="dColors"></div>
+<p style="font-size:13px;margin-top:12px">Selected: <span id="selSizeLabel">Size</span> <b id="selSize">Medium</b> • Colour <b id="selColor">Black</b> • Price <b id="selPrice">Rs. 2500</b></p>
+<button class="btn" id="dAddBtn" style="margin-top:18px" onclick="addDetailToCart()">ADD TO CART</button>
+<button class="btn" style="margin-top:10px;background:#fff;color:#111;border:1px solid #111" onclick="buyNowDetail()">BUY NOW</button>
+<p style="margin-top:15px;font-size:13px">✓ Cash on Delivery Available<br>✓ Delivery: Karachi Rs. 200, Outside Karachi Rs. 400<br>✓ Custom Size / Colour Available on WhatsApp</p>
+</div></div></main>
+
+<main id="contact" class="page"><section class="hero2"><h1>Contact Us</h1><p>Vee by VaneezaU - Elegance in Every Thread</p></section>
+<section class="wrap"><form onsubmit="sendMessage(event)"><h2>Send a Message</h2>
+<input id="cname" required placeholder="Your name"><input id="cphone" required placeholder="Mobile number"><input id="cemail" type="email" placeholder="Email (optional)"><textarea id="caddress" required rows="2" placeholder="Your complete address"></textarea>
+<select id="csubject"><option>About my order</option><option>About size</option><option>About delivery</option><option>Return / Exchange</option><option>Other</option></select>
+<textarea id="cmessage" required rows="5" placeholder="Write your message..."></textarea><button class="btn" type="submit">Send Message</button><p id="success" style="color:green;text-align:center;margin-top:12px"></p></form></section>
+<div class="float"><a class="ml" href="mailto:Baqaliqueen122@gmail.com">✉</a><a class="wa" href="https://wa.me/923263141048" target="_blank">✆</a></div></main>
+
+<main id="about" class="page">
+<section class="hero2"><h1>ABOUT US</h1><p>Elegance in Every Thread</p></section>
+<section class="sec"><img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=900" style="width:100%;max-width:650px;height:400px;object-fit:cover;border-radius:15px;margin-bottom:20px"><h2>Meet Vaneeza</h2>
+<p style="max-width:800px;margin:auto;line-height:1.9;color:#444;text-align:left">Hello! I am <b>Vaneeza</b>, the founder and designer of <b>Vee by VaneezaU</b>.<br><br>Since childhood, I have loved fabrics, colours and beautiful designs. What was once just a dream has now become my identity. I gained professional skills in stitching, embroidery and dress designing, so that every girl and every woman can wear an outfit in which she feels special, confident and beautiful.<br><br>For me, every dress is not just a piece of fabric. It is a story, woven with hard work, love and fine craftsmanship. That is why our motto is:<br><br><b>“Elegance in Every Thread.”</b></p></section>
+<section class="sec" style="background:#faf6ee"><h2>WHAT WE PROVIDE</h2><p class="sub">We provide complete fashion services for Women, Men and Kids.</p>
+<div class="aboutGrid">
+<div class="aboutCard"><div class="ic">✂️</div><h3>Professional Stitching</h3><p>Professional stitching with perfect fitting in every size and style, exactly the way you want it.</p></div>
+<div class="aboutCard"><div class="ic">🧵</div><h3>Hand & Machine Embroidery</h3><p>Fine and beautiful embroidery that gives every outfit a royal and elegant look.</p></div>
+<div class="aboutCard"><div class="ic">👗</div><h3>Custom Dress Designing</h3><p>Your design, our skill. Special designs for weddings, mehndi, parties and everyday wear.</p></div>
+<div class="aboutCard"><div class="ic">👨‍👩‍👧</div><h3>Women, Men & Kids</h3><p>Ready to wear and unstitched collections for the whole family, in premium fabric at honest prices.</p></div>
+<div class="aboutCard"><div class="ic">✨</div><h3>Premium Fabric</h3><p>Soft, comfortable and long-lasting fabric that feels good to wear and looks beautiful.</p></div>
+<div class="aboutCard"><div class="ic">🚚</div><h3>Nationwide Delivery</h3><p>Order from home anywhere in Pakistan, and we will deliver your outfit to your doorstep.</p></div>
+</div></section>
+<section class="sec"><h2>OUR JOURNEY</h2><p class="sub">From a small beginning to a beautiful identity.</p><div class="aboutGrid">
+<div class="aboutCard"><div class="journeyNum">1</div><h3>The Dream</h3><p>A young girl dreamed of creating outfits with her own hands that would touch people's hearts.</p></div>
+<div class="aboutCard"><div class="journeyNum">2</div><h3>The Skill</h3><p>She learned professional stitching, embroidery and designing, and polished her skills every single day.</p></div>
+<div class="aboutCard"><div class="journeyNum">3</div><h3>The Beginning</h3><p>It started with small orders, and the love and trust of our customers helped us grow.</p></div>
+<div class="aboutCard"><div class="journeyNum">4</div><h3>Vee by VaneezaU</h3><p>Today, Vee by VaneezaU is an online brand bringing elegance and beauty to every home.</p></div>
+</div></section>
+<section class="sec" style="background:#faf6ee"><h2>WHY CHOOSE US?</h2><p class="sub">Because we care about every thread.</p><div class="aboutGrid">
+<div class="aboutCard"><div class="ic">❤️</div><h3>Made With Love</h3><p>Every dress is prepared with love and attention to detail.</p></div>
+<div class="aboutCard"><div class="ic">🎯</div><h3>Perfect Fitting</h3><p>A perfect fitting, made exactly to your size.</p></div>
+<div class="aboutCard"><div class="ic">💰</div><h3>Honest Prices</h3><p>Premium quality at prices everyone can afford.</p></div>
+<div class="aboutCard"><div class="ic">🤝</div><h3>Customer First</h3><p>Your happiness and trust are our biggest success.</p></div>
+</div></section>
+<div class="quoteSec"><h2>“Every thread tells a story,<br>and every outfit becomes your identity.”</h2><p>VEE BY VANEEZAU</p><button onclick="showPage('home')">SHOP NOW</button></div>
+</main>
+
+<main id="privacy" class="page"><section class="hero2"><h1>PRIVACY POLICY</h1><p>Vee by VaneezaU</p></section>
+<section class="wrap" style="text-align:left;line-height:1.9;color:#444">
+<h3>1. Hum Kya Data Lete Hain?</h3><p>Order karte waqt hum apka Naam, Mobile Number, Address aur City lete hain. Ye sirf apka order deliver karne ke liye hai.</p><br>
+<h3>2. Apka Data Kahan Jata Hai?</h3><p>Apka data sirf hamare paas rehta hai. Hum apka number ya address kisi teesre bande ko nahi dete.</p><br>
+<h3>3. WhatsApp / Call</h3><p>Hum apko sirf apke order ke bare me call / WhatsApp karenge.</p><br>
+<h3>4. Payment</h3><p>Cash on Delivery me hum apse koi card ya bank detail nahi mangte.</p><br><p>Questions?</p></section></main>
+
+<main id="terms" class="page"><section class="hero2"><h1>TERMS & CONDITIONS</h1><p>Vee by VaneezaU</p></section>
+<section class="wrap" style="text-align:left;line-height:1.9;color:#444">
+<h3>1. Orders</h3><p>Order confirm karne ke baad apko Token Number milega. Apna Token sambhal kar rakhen.</p><br>
+<h3>2. Delivery</h3><p>Delivery time 5-10 working days hai. Delivery charges: Karachi Rs. 200, Karachi se bahar Rs. 400.</p><br>
+<h3>3. Return / Exchange</h3><p>Agar dress me koi defect ho ya size galat aaye to 3 din ke andar WhatsApp par rabta karen. Used / dhula hua dress return nahi hoga.</p><br>
+<h3>4. Custom Orders</h3><p>Custom / stitched dress ka order confirm hone ke baad cancel nahi hoga, kyunke wo sirf apke liye banta hai.</p><br>
+<h3>5. Prices</h3><p>Sari prices Rs. me hain. Small / Medium Rs. 2500, Large Rs. 3000 (Men / Women). Kids Rs. 1500. Delivery charges is ke ilawa hain.</p></section></main>
+
+<footer>
+<div style="font-family:Georgia;font-size:42px;color:#d4af37;line-height:1">VE</div><div style="letter-spacing:4px;font-size:12px;margin:5px 0 18px">by VaneezaU</div>
+<p style="color:#ccc;max-width:500px;margin:0 auto 20px;line-height:1.7;font-size:14px">Elegance in Every Thread — Premium Stitching, Embroidery & Custom Designing. Poore Pakistan me Cash on Delivery.</p>
+<div class="footLinks"><a onclick="showPage('about')">About Us</a><a onclick="showPage('contact')">Contact Us</a><a onclick="showPage('privacy')">Privacy Policy</a><a onclick="showPage('terms')">Terms & Conditions</a></div>
+<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:20px">
+<a href="https://wa.me/923263141048" target="_blank" style="background:#25D366;color:#fff;padding:11px 20px;border-radius:25px;text-decoration:none;font-size:14px;font-weight:bold">WhatsApp Us</a>
+<a href="mailto:Baqaliqueen122@gmail.com" style="background:#fff;color:#111;padding:11px 20px;border-radius:25px;text-decoration:none;font-size:14px;font-weight:bold">Email Us</a>
+<a onclick="showPage('newarrival')" style="background:#b8860b;color:#fff;padding:11px 20px;border-radius:25px;text-decoration:none;font-size:14px;font-weight:bold;cursor:pointer">SHOP NOW →</a></div>
+<p style="color:#aaa;font-size:13px">• Email: Baqaliqueen122@gmail.com</p>
+<p style="margin-top:12px;color:#777;font-size:12px">© 2026 - VEE BY VANEEZAU • All Rights Reserved</p>
+</footer>
+
+<script>
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbxLEN4iXEDbOUcA1fl2hmgSQMcE79Br11nCZxM0pZw8zfd6_yvjZCSmcI-fW-ds7USubA/exec";
+let curSlide=0;
+function goSlide(n){let slides=document.querySelectorAll('.slide');let dots=document.querySelectorAll('.dot');slides.forEach(s=>s.classList.remove('active'));dots.forEach(d=>d.classList.remove('on'));curSlide=n;slides[n].classList.add('active');dots[n].classList.add('on');}
+setInterval(()=>{goSlide((curSlide+1)%3);},4000);
+function getPrice(p,size){if(p.cat=='kids')return size=='4-5 Years'?p.price+600:p.price;if(size=='Large')return p.price+500;return p.price;}
+let products=[];
+let cart=[];
+let soldOut=[];
+let colorOut=[];
+let loadingProducts=true;
+function isColorOut(name,color){return colorOut.includes(name+'|'+color)}
+function isSizeOut(name,size){return colorOut.includes(name+'|__SIZE__'+size);}
+async function loadProducts(){
+  try{
+    products=await (await fetch(SCRIPT_URL+'?action=products')).json();
+    let stock=await (await fetch(SCRIPT_URL+'?action=stock')).json();
+    soldOut=stock.soldOut||[]; colorOut=stock.colorOut||[];
+  }catch(e){ products=[]; }
+  loadingProducts=false;
+  render();
+}
+let womenType='kurti';
+function showWomenCats(){document.getElementById('womenCatSec').style.display='block';document.getElementById('womenListSec').style.display='none';window.scrollTo(0,0);}
+function openWomenType(t){womenType=t;document.getElementById('womenTypeTitle').innerText=t=='kurti'?'KURTI':t=='2piece'?'2 PIECE':'3 PIECE';document.getElementById('womenCatSec').style.display='none';document.getElementById('womenListSec').style.display='block';render();window.scrollTo(0,0);}
+let lastPage='home';
+let curProduct=null,curSize='Medium',curColor='Black',curImg=0;
+let allSizes=['Small','Medium','Large'];
+let kidAges=['1-2 Years','2-3 Years','3-4 Years','4-5 Years'];
+let colorMap={'Black':'#111','White':'#eee','Maroon':'#800000','Mehroon':'#800000','Navy Blue':'#000080','Beige':'#d2b48c','Pink':'#ffc0cb','Baby Pink':'#f8bbd0','Hot Pink':'#e91e63','Red':'#e74c3c','Green':'#1e7d32','Dark Green':'#14532d','Teal Green':'#0f766e','Teal':'#0f766e','Mint Green':'#a7f3d0','Olive Green':'#556b2f','Grey':'#888','Dark Grey':'#555','Light Grey':'#ccc','Blue':'#1565c0','Sky Blue':'#7dd3fc','Royal Blue':'#1d4ed8','Cocoa Brown':'#6b3a2a','Chocolate Brown':'#5c3317','Brown':'#795548','Dark Brown':'#4e342e','Light Brown':'#a1887f','Yellow':'#f1c40f','Mustard Yellow':'#d4a017','Mustard':'#d4a017','Golden':'#d4af37','Purple':'#8e44ad','Lavender':'#c4b5fd','Orange':'#e67e22','Peach':'#ffccaa','Cream':'#fff3d6','Off White':'#f5f0e6','Skin':'#f1c6a5','Ferozi':'#2aa198','Jamni':'#6d28d9','Angoori':'#a3c14a','Pista':'#b5c99a','Rust':'#b7410e','Wine':'#722f37','Bottle Green':'#0b3d2e','Charcoal':'#36454f','Silver':'#c0c0c0','Rose Gold':'#e0a899','Burgundy':'#800020','Deep Maroon':'#5e1224','Dark Maroon':'#5e1224','Light Maroon':'#a52a3a','Deep Red':'#8b0000','Dark Red':'#8b0000','Light Pink':'#ffb6c1','Dark Pink':'#d6336c','Deep Green':'#14532d','Light Green':'#90ee90','Dark Blue':'#00008b','Light Blue':'#add8e6','Deep Purple':'#4b0082','Dark Purple':'#4b0082','Light Purple':'#d8b4fe','Dark Yellow':'#b8860b','Light Yellow':'#ffffa0','Deep Brown':'#3e2723','Coffee Brown':'#4b2e2b','Camel Brown':'#c19a6b','Nude':'#e3bc9a','Dusty Pink':'#d8a7b1','Powder Blue':'#b0e0e6','Sea Green':'#2e8b57','Emerald Green':'#046a38','Forest Green':'#228b22','Olive':'#808000','Khaki':'#c3b091','Tan':'#d2b48c','Ivory':'#fffff0','Jet Black':'#000','Pure White':'#fff'};
+function colorCode(c){
+  let k=String(c||'').trim().toLowerCase().replace(/\b\w/g,function(m){return m.toUpperCase();});
+  let extra={'Lime Green':'#32cd32','Lime':'#a3e635','Lemon':'#f7e731','Lemon Yellow':'#f7e731','Parrot Green':'#7ac74f','Parrot':'#7ac74f','Apple Green':'#8db600','Mint':'#a7f3d0','Turquoise':'#40e0d0','Aqua':'#00ffff','Cyan':'#00bcd4','Magenta':'#e91e63','Fuchsia':'#ff00ff','Coral':'#ff7f50','Salmon':'#fa8072','Khaki Green':'#8a9a5b','Army Green':'#4b5320','Mehndi Green':'#6b8e23','Mehndi':'#6b8e23','Haldi Yellow':'#e8b923','Sarson':'#d4a017','Gulabi':'#ffc0cb','Neela':'#1565c0','Hara':'#1e7d32','Laal':'#e74c3c','Peela':'#f1c40f','Kala':'#111','Safed':'#eee','Bhoora':'#795548','Narangi':'#e67e22','Onion Pink':'#d8a7b1','Onion':'#d8a7b1','Dusty Rose':'#c08081','Mauve':'#e0b0ff','Lilac':'#c8a2c8','Indigo':'#4b0082','Violet':'#8f00ff','Plum':'#8e4585','Ochre':'#cc7722','Terracotta':'#e2725b','Brick Red':'#b22222','Cherry Red':'#de3163','Blood Red':'#8b0000','Baby Blue':'#89cff0','Denim Blue':'#1560bd','Peacock Blue':'#005f73','Peacock Green':'#0a7c66','Pista Green':'#b5c99a','Sage Green':'#9caf88','Sage':'#9caf88','Cream White':'#fff3d6','Milky White':'#fffaf0','Pearl White':'#f8f6f0','Ash Grey':'#b2beb5','Smoke Grey':'#738276','Stone Grey':'#8d8d8d','Camel':'#c19a6b','Sand':'#e2ca76','Sand Brown':'#c2a878','Copper':'#b87333','Bronze':'#cd7f32','Antique Gold':'#c9a227','Champagne':'#f7e7ce','Blush Pink':'#f4c2c2','Blush':'#f4c2c2','Barbie Pink':'#e0218a','Rani Pink':'#d6336c','Rani':'#d6336c','Shocking Pink':'#fc0fc0','Tea Pink':'#f8bbd0','Pale Pink':'#fadadd','Gray':'#888','Dark Gray':'#555','Light Gray':'#ccc','Navy':'#000080','Gold':'#d4af37','Maroon Red':'#800000'};
+  return extra[k]||colorMap[k]||'#ccc';
+}
+function showToast(msg){let t=document.getElementById('toast');t.innerText=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);}
+function toggleMenu(){document.getElementById('nav').classList.toggle('open')}
+function toggleSearch(){let s=document.getElementById('sbar');s.style.display=s.style.display=='block'?'none':'block';if(s.style.display=='block'){document.getElementById('searchInput').focus();}}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('nav').classList.remove('open');window.scrollTo(0,0);if(id!='detail')lastPage=id;if(id=='women')showWomenCats();}
+function goBack(){showPage(lastPage);if(lastPage=='women'){document.getElementById('womenCatSec').style.display='none';document.getElementById('womenListSec').style.display='block';}}
+function openCart(){document.getElementById('drawer').classList.add('open')}
+function closeCart(){document.getElementById('drawer').classList.remove('open')}
+function addToCart(n,b,extra,price){if(soldOut.includes(n)){showToast('Sold Out');return}cart.push({name:n,extra:extra||'',price:price||0});updateCart();if(b){let old=b.innerText;b.innerText='ADDED ✓';setTimeout(()=>b.innerText=old,1000)}}
+function removeItem(i){cart.splice(i,1);updateCart()}
+function cartTotal(){return cart.reduce((s,p)=>s+(p.price||0),0);}
+function deliveryCharge(){
+  let city=(document.getElementById('ocity').value||'').trim().toLowerCase();
+  if(!city) return 400;
+  if(city.includes('karachi')||city.includes('کراچی')||city=='khi'||city.includes('khi ')) return 200;
+  return 400;
+}
+function isKarachi(){return deliveryCharge()==200;}
+function updateOrderSummary(){
+  let sub=cartTotal(), del=deliveryCharge();
+  let city=(document.getElementById('ocity').value||'').trim();
+  document.getElementById('orderSummary').innerHTML=
+    cart.map(p=>p.name+(p.extra?' ('+p.extra+')':'')+' - Rs. '+(p.price||0)).join('<br>')
+    +'<hr>Dresses Total: Rs. '+sub
+    +'<br>Delivery'+(city?' ('+(isKarachi()?'Karachi':'Outside Karachi')+')':' (City likhen)')+': Rs. '+del
+    +'<br><b>Total: Rs. '+(sub+del)+'</b>';
+}
+function paymentChanged(){
+  let adv=document.getElementById('opayment').value=='Advance Payment';
+  document.getElementById('advanceBox').style.display=adv?'block':'none';
+}
+function previewShot(input){
+  if(!input.files[0])return;
+  let img=document.getElementById('shotPrev');
+  img.src=URL.createObjectURL(input.files[0]);
+  img.style.display='block';
+}
+function fileToBase64(file){
+  return new Promise((resolve)=>{
+    if(!file) return resolve('');
+    let img=new Image();
+    img.onload=()=>{
+      let max=1000,w=img.width,h=img.height;
+      if(w>max){h=Math.round(h*max/w);w=max;}
+      let c=document.createElement('canvas');c.width=w;c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      resolve(c.toDataURL('image/jpeg',0.82).split(',')[1]);
+    };
+    img.onerror=()=>resolve('');
+    img.src=URL.createObjectURL(file);
+  });
+}
+function updateCart(){document.getElementById('count').innerText=cart.length;document.getElementById('total').innerText=cartTotal();document.getElementById('cartItems').innerHTML=cart.length?cart.map((p,i)=>'<div class="citem"><span>'+p.name+(p.extra?' <br><small>'+p.extra+'</small>':'')+'<br><b>Rs. '+(p.price||0)+'</b></span><button class="rm" onclick="removeItem('+i+')">Remove</button></div>').join(''):'<p>YOUR CART IS EMPTY</p>'}
+function openOrderForm(){if(!cart.length){showToast('Please add a product first');return}closeCart();document.getElementById('orderForm').style.display='block';document.getElementById('tbox').style.display='none';paymentChanged();updateOrderSummary();document.getElementById('modal').style.display='block'}
+function closeOrderForm(){document.getElementById('modal').style.display='none'}
+function sendToSheet(data){return fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});}
+async function confirmOrder(e){e.preventDefault();
+let payment=document.getElementById('opayment').value;
+let shotFile=document.getElementById('oshot').files[0];
+if(payment=='Advance Payment' && !shotFile){showToast('Pehle payment ka screenshot lagayen');alert('Advance Payment ke liye screenshot lagana lazmi hai.');return;}
+let btn=document.getElementById('confirmBtn');
+btn.disabled=true;btn.innerText='ORDER JA RAHA HAI... RUKEN';
+let screenshotData='';
+if(payment=='Advance Payment'){screenshotData=await fileToBase64(shotFile);}
+let token='VEE-'+Math.floor(100000+Math.random()*900000);
+let sub=cartTotal(),del=deliveryCharge(),total=sub+del;
+let name=document.getElementById('oname').value,phone=document.getElementById('ophone').value,email=document.getElementById('oemail').value||'-',address=document.getElementById('oaddress').value,city=document.getElementById('ocity').value,date=new Date().toLocaleString('en-PK'),items=cart.map(p=>p.name+(p.extra?' ['+p.extra+']':'')+' Rs.'+(p.price||0)).join(', ')+' | Delivery Rs.'+del;
+try{
+await sendToSheet({type:'order',token:token,date:date,name:name,phone:phone,email:email,address:address,city:city,payment:payment,note:payment=='Advance Payment'?'Screenshot lagaya gaya':'-',items:items,subtotal:sub,delivery:del,total:total,status:'Pending',screenshotData:screenshotData});
+}catch(err){}
+document.getElementById('tokenNo').innerText=token;
+document.getElementById('receipt').innerHTML='<b>Token:</b> '+token+'<br><b>Date:</b> '+date+'<br><b>Name:</b> '+name+'<br><b>Phone:</b> '+phone+'<br><b>Email:</b> '+email+'<br><b>Address:</b> '+address+', '+city+'<br><b>Payment:</b> '+payment+(payment=='Advance Payment'?'<br><b>Screenshot:</b> Mil gaya ✓':'')+'<hr>'+cart.map(p=>p.name+(p.extra?' ('+p.extra+')':'')+' - Rs. '+(p.price||0)).join('<br>')+'<hr>Dresses Total: Rs. '+sub+'<br>Delivery ('+(isKarachi()?'Karachi':'Outside Karachi')+'): Rs. '+del+'<br><b>Total: Rs. '+total+'</b>';
+document.getElementById('orderForm').style.display='none';document.getElementById('tbox').style.display='block';cart=[];updateCart();
+btn.disabled=false;btn.innerText='CONFIRM ORDER';}
+function sendMessage(e){e.preventDefault();let d={type:'contact',date:new Date().toLocaleString('en-PK'),name:document.getElementById('cname').value,phone:document.getElementById('cphone').value,email:document.getElementById('cemail').value||'-',address:document.getElementById('caddress').value,subject:document.getElementById('csubject').value,message:document.getElementById('cmessage').value};sendToSheet(d);window.open("https://wa.me/923142202045?text="+encodeURIComponent("Name: "+d.name+"\nPhone: "+d.phone+"\nSubject: "+d.subject+"\nMessage: "+d.message),"_blank");document.getElementById('success').innerText="Thank you! Message saved.";}
+function cardHTML(p){let sold=soldOut.includes(p.name);let badge=sold?'<span class="sold">SOLD OUT</span>':(p.isNew?'<span class="tag">NEW</span>':'');let firstColor=(p.colors&&p.colors.length)?p.colors.find(c=>!isColorOut(p.name,c))||p.colors[0]:'Black';
+let sizesList=p.cat=='kids'?kidAges:allSizes;
+let defSize=sizesList.find(s=>!isSizeOut(p.name,s))||sizesList[0];
+let defLabel=(p.cat=='kids'?'Age: ':'Size: ')+defSize;
+return '<div class="card" onclick="openDetail(\''+p.name+'\')"><img src="'+p.img+'"><div class="info"><h3>'+p.name.toUpperCase()+' '+badge+'</h3><div class="pr">Rs. '+p.price+'</div><button class="add" '+(sold?'disabled':'')+' onclick="event.stopPropagation();addToCart(\''+p.name+'\',this,\''+defLabel+', Colour: '+firstColor+'\','+getPrice(p,defSize)+')">'+(sold?'SOLD OUT':'ADD TO CART')+'</button></div></div>';}
+function openDetail(name){let p=products.find(x=>x.name==name);if(!p)return;
+curProduct=p;curImg=0;
+let isKids=(p.cat=='kids');
+let sizesList=isKids?kidAges:allSizes;
+curSize=sizesList.find(s=>!isSizeOut(p.name,s))||sizesList[0];
+document.getElementById('sizeLabel').innerText=isKids?'SELECT AGE:':'SELECT SIZE:';
+document.getElementById('selSizeLabel').innerText=isKids?'Age':'Size';
+let cols=p.colors&&p.colors.length?p.colors:['Black'];
+curColor=cols.find(c=>!isColorOut(p.name,c))||cols[0];
+document.getElementById('dName').innerText=p.name.toUpperCase();
+document.getElementById('dDesc').innerText=p.desc;
+document.getElementById('dImg1').src=p.img;document.getElementById('dImg2').src=p.img2;
+setDetailImg(0);updateDetailPrice();
+document.getElementById('selSize').innerText=curSize;document.getElementById('selColor').innerText=curColor;
+document.getElementById('dSizes').innerHTML=sizesList.map(s=>{let out=isSizeOut(p.name,s);return '<button class="sizeBtn '+(s==curSize&&!out?'on':'')+(out?' out':'')+'" '+(out?'disabled title="Out of Stock"':'onclick="pickSize(this,\''+s+'\')"')+'>'+s+(out?' ✕':'')+'</button>'}).join('');
+document.getElementById('dColors').innerHTML=cols.map(c=>{let out=isColorOut(p.name,c);return '<div class="colorWrap"><div class="colorBtn '+(c==curColor&&!out?'on':'')+(out?' out':'')+'" style="background:'+colorCode(c)+'" title="'+c+(out?' - Out of Stock':'')+'" '+(out?'':'onclick="pickColor(this,\''+c+'\')"')+'></div><div>'+c+(out?'<br><span style="color:red">Out of Stock</span>':'')+'</div></div>'}).join('');
+let sold=soldOut.includes(p.name);
+document.getElementById('dAddBtn').innerText=sold?'SOLD OUT':'ADD TO CART';
+document.getElementById('dAddBtn').disabled=sold;
+showPage('detail');}
+function updateDetailPrice(){if(!curProduct)return;let pr=getPrice(curProduct,curSize);document.getElementById('dPrice').innerText='Rs. '+pr;document.getElementById('selPrice').innerText='Rs. '+pr;document.getElementById('sizePriceNote').innerText=curProduct.cat=='kids'?'(1-4 Years Rs. '+curProduct.price+', 4-5 Years Rs. '+(curProduct.price+600)+')':'(Small / Medium Rs. '+curProduct.price+', Large Rs. '+(curProduct.price+500)+')';}
+function setDetailImg(i){curImg=i;document.getElementById('dImg1').className=i==0?'on':'';document.getElementById('dImg2').className=i==1?'on':'';document.getElementById('dd0').className=i==0?'on':'';document.getElementById('dd1').className=i==1?'on':'';document.getElementById('dImgLabel').innerText=i==0?'1 / 2 - Complete Look - Swipe for Closer Look →':'2 / 2 - Closer Look - Embroidery / Fabric Detail';}
+function nextDetailImg(){setDetailImg(curImg==0?1:0);}
+function prevDetailImg(){setDetailImg(curImg==0?1:0);}
+let touchX=null;
+document.addEventListener('DOMContentLoaded',()=>{let sl=document.getElementById('dSlider');sl.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;},{passive:true});sl.addEventListener('touchend',e=>{if(touchX==null)return;let dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>40){nextDetailImg();}touchX=null;},{passive:true});});
+function pickSize(btn,s){curSize=s;document.getElementById('selSize').innerText=s;document.querySelectorAll('.sizeBtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');updateDetailPrice();}
+function pickColor(btn,c){curColor=c;document.getElementById('selColor').innerText=c;document.querySelectorAll('.colorBtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+function addDetailToCart(){if(!curProduct)return;if(isColorOut(curProduct.name,curColor)){showToast('Ye colour Out of Stock hai');return}if(isSizeOut(curProduct.name,curSize)){showToast('Ye size Out of Stock hai');return}let pr=getPrice(curProduct,curSize);addToCart(curProduct.name,null,(curProduct.cat=='kids'?'Age: ':'Size: ')+curSize+', Colour: '+curColor,pr);showToast(curProduct.name+' Added ✓ - '+curSize+' Rs. '+pr);}
+function buyNowDetail(){if(!curProduct)return;if(isColorOut(curProduct.name,curColor)){showToast('Ye colour Out of Stock hai');return}if(isSizeOut(curProduct.name,curSize)){showToast('Ye size Out of Stock hai');return}let pr=getPrice(curProduct,curSize);cart=[];cart.push({name:curProduct.name,extra:(curProduct.cat=='kids'?'Age: ':'Size: ')+curSize+', Colour: '+curColor,price:pr});updateCart();openOrderForm();}
+function gridHTML(list,emptyMsg){
+  if(loadingProducts) return '<p style="grid-column:1/-1;color:#777">Loading dresses...</p>';
+  return list.length?list.map(cardHTML).join(''):'<p style="grid-column:1/-1;color:#777">'+emptyMsg+'</p>';
+}
+function render(){
+document.getElementById('homeGrid').innerHTML=gridHTML(products.filter(p=>p.isNew),'Abhi koi nayi dress nahi hai. Jald aa rahi hai.');
+document.getElementById('newGrid').innerHTML=gridHTML(products.filter(p=>p.isNew),'Abhi koi nayi dress nahi hai. Jald aa rahi hai.');
+document.getElementById('womenGrid').innerHTML=gridHTML(products.filter(p=>p.cat=='women'&&p.type==womenType),'Is category me abhi koi dress nahi hai.');
+document.getElementById('menGrid').innerHTML=gridHTML(products.filter(p=>p.cat=='men'),'Is category me abhi koi dress nahi hai.');
+document.getElementById('kidsGrid').innerHTML=gridHTML(products.filter(p=>p.cat=='kids'),'Is category me abhi koi dress nahi hai.');}
+function searchProducts(){let q=document.getElementById('searchInput').value.toLowerCase().trim();if(!q)return;
+let f=products.filter(p=>p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)||(p.type&&p.type.includes(q.replace(' ','')))||(p.cat=='women'&&q.includes('woman'))||(p.cat=='kids'&&(q.includes('kid')||q.includes('bach')))||String(p.desc||'').toLowerCase().includes(q));
+document.getElementById('searchText').innerText='Results for "'+q+'" - '+f.length+' found - Tap any dress to see details';
+document.getElementById('searchGrid').innerHTML=f.length?f.map(cardHTML).join(''):'<p style="grid-column:1/-1">No product found. Try: Women, Men, Kids, Kurti, 2piece</p>';
+showPage('searchPage');}
+function clearSearch(){document.getElementById('searchInput').value='';document.getElementById('sbar').style.display='none';showPage('home');}
+render();
+loadProducts();
+</script>
+</body>
+</html>
