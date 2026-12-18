@@ -48,6 +48,8 @@ nav a{display:block;padding:16px 0;color:#111;letter-spacing:2px;border-bottom:1
 .card h3{font-size:13px;margin:0;min-height:32px;line-height:1.4;font-weight:400}
 .card .stars{color:#f5a623;font-size:13px;margin-top:4px}
 .pr{font-weight:bold;margin:8px 0}
+.oldPr{color:#999;text-decoration:line-through;font-weight:400;margin-right:6px}
+.off{background:#e74c3c;color:#fff;font-size:11px;padding:3px 7px;margin-left:5px;border-radius:3px;white-space:nowrap}
 .tag{background:#e74c3c;color:#fff;font-size:11px;padding:3px 7px;margin-left:5px;border-radius:3px;white-space:nowrap}
 .sold{background:#111;color:#fff;font-size:11px;padding:3px 7px;margin-left:5px;border-radius:3px;white-space:nowrap}
 .add{width:100%;background:#fff;border:1px solid #111;padding:12px;cursor:pointer;margin-top:auto;border-radius:8px}
@@ -143,13 +145,13 @@ footer{background:#111;color:#fff;padding:45px 6% 30px;text-align:center}
 <div class="top">DELIVERY: KARACHI Rs. 200 • OUTSIDE KARACHI Rs. 400</div>
 <header>
 <button class="menu" onclick="toggleMenu()">☰</button>
-<div class="deskNav"><a onclick="showPage('home')">HOME</a><a onclick="showPage('newarrival')">NEW ARRIVAL</a><a onclick="showPage('women')">WOMEN</a><a onclick="showPage('men')">MEN</a><a onclick="showPage('kids')">KIDS</a><a onclick="showPage('contact')">CONTACT</a></div>
+<div class="deskNav"><a onclick="showPage('home')">HOME</a><a onclick="showPage('newarrival')">NEW ARRIVAL</a><a onclick="showPage('women')">WOMEN</a><a onclick="showPage('men')">MEN</a><a onclick="showPage('kids')">KIDS</a><a onclick="showPage('sale')" style="color:red">SALE</a><a onclick="showPage('contact')">CONTACT</a></div>
 <div class="logo" onclick="showPage('home')"><b>VE</b><span>by VaneezaU</span></div>
 <div class="icons"><span onclick="toggleSearch()">🔍</span><span onclick="openCart()">👜<span class="cnt" id="count">0</span></span></div>
 </header>
 <div id="sbar"><input id="searchInput" placeholder="SEARCH FOR... e.g. Women, Men, Kids, Dress" oninput="searchProducts()"><button class="x" onclick="clearSearch()">×</button></div>
 <nav id="nav"><button class="close" onclick="toggleMenu()">×</button><div style="margin-top:35px">
-<a onclick="showPage('home')">HOME ›</a><a onclick="showPage('newarrival')">NEW ARRIVAL ›</a><a onclick="showPage('women')">WOMEN ›</a><a onclick="showPage('men')">MEN ›</a><a onclick="showPage('kids')">KIDS ›</a><a onclick="showPage('contact')">CONTACT US ›</a><a onclick="showPage('about')">ABOUT US ›</a><a onclick="showPage('privacy')">PRIVACY POLICY ›</a><a onclick="showPage('terms')">TERMS & CONDITIONS ›</a><a onclick="showPage('newarrival')" style="color:red">SALE ›</a>
+<a onclick="showPage('home')">HOME ›</a><a onclick="showPage('newarrival')">NEW ARRIVAL ›</a><a onclick="showPage('women')">WOMEN ›</a><a onclick="showPage('men')">MEN ›</a><a onclick="showPage('kids')">KIDS ›</a><a onclick="showPage('contact')">CONTACT US ›</a><a onclick="showPage('about')">ABOUT US ›</a><a onclick="showPage('privacy')">PRIVACY POLICY ›</a><a onclick="showPage('terms')">TERMS & CONDITIONS ›</a><a onclick="showPage('sale')" style="color:red">SALE ›</a>
 </div></nav>
 <div id="drawer"><button class="close" onclick="closeCart()">×</button><h2>CART</h2><div id="cartItems" style="margin-top:20px"><p>YOUR CART IS EMPTY</p></div><h3 style="margin-top:15px">Dresses Total: Rs. <span id="total">0</span></h3><p style="color:#777;font-size:13px;margin-top:6px">Delivery charges will be added at checkout.<br>Karachi Rs. 200 • Outside Karachi Rs. 400</p><button class="chk" onclick="openOrderForm()">CHECKOUT</button></div>
 <div id="modal"><div class="box"><button class="close" onclick="closeOrderForm()">×</button>
@@ -206,6 +208,7 @@ footer{background:#111;color:#fff;padding:45px 6% 30px;text-align:center}
 
 <main id="searchPage" class="page"><section class="sec"><h2>SEARCH RESULTS</h2><p class="sub" id="searchText"></p><div class="grid" id="searchGrid"></div><button class="btn" style="max-width:250px;margin:30px auto" onclick="clearSearch()">CLEAR SEARCH</button></section></main>
 <main id="newarrival" class="page"><section class="sec"><h2>NEW ARRIVAL</h2><p class="sub">Latest Collection - Limited Stock - Tap Any Dress</p><div class="grid" id="newGrid"></div></section></main>
+<main id="sale" class="page"><section class="sec"><h2 style="color:red">SALE</h2><p class="sub">Special Discount - Limited Time - Tap Any Dress</p><div class="grid" id="saleGrid"></div></section></main>
 
 <main id="women" class="page">
 <section class="sec" id="womenCatSec"><h2>WOMEN</h2><p class="sub">Select Category</p>
@@ -431,13 +434,16 @@ document.getElementById('receipt').innerHTML='<b>Token:</b> '+token+'<br><b>Date
 document.getElementById('orderForm').style.display='none';document.getElementById('tbox').style.display='block';cart=[];updateCart();
 btn.disabled=false;btn.innerText='CONFIRM ORDER';}
 function sendMessage(e){e.preventDefault();let d={type:'contact',date:new Date().toLocaleString('en-PK'),name:document.getElementById('cname').value,phone:cleanPhone(document.getElementById('cphone').value),email:document.getElementById('cemail').value||'-',address:document.getElementById('caddress').value,subject:document.getElementById('csubject').value,message:document.getElementById('cmessage').value};sendToSheet(d);window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Name: "+d.name+"\nPhone: "+d.phone+"\nSubject: "+d.subject+"\nMessage: "+d.message),"_blank");document.getElementById('success').innerText="Thank you! Your message has been sent.";}
-function cardHTML(p){let sold=soldOut.includes(p.name);let badge=sold?'<span class="sold">SOLD OUT</span>':(p.isNew?'<span class="tag">NEW</span>':'');let firstColor=(p.colors&&p.colors.length)?p.colors.find(c=>!isColorOut(p.name,c))||p.colors[0]:'Black';
+function oldPriceOf(p){let o=Number(p.oldPrice||p.oldprice||p.old_price||0);return o>p.price?o:0;}
+function isSale(p){return oldPriceOf(p)>0;}
+function priceHTML(p,pr){let o=oldPriceOf(p);if(!o)return 'Rs. '+pr;let oo=o+(pr-p.price);let off=Math.round((oo-pr)*100/oo);return '<span class="oldPr">Rs. '+oo+'</span>Rs. '+pr+'<span class="off">'+off+'% OFF</span>';}
+function cardHTML(p){let sold=soldOut.includes(p.name);let badge=sold?'<span class="sold">SOLD OUT</span>':(isSale(p)?'<span class="tag">SALE</span>':(p.isNew?'<span class="tag">NEW</span>':''));let firstColor=(p.colors&&p.colors.length)?p.colors.find(c=>!isColorOut(p.name,c))||p.colors[0]:'Black';
 let sizesList=p.cat=='kids'?kidAges:allSizes;
 let defSize=sizesList.find(s=>!isSizeOut(p.name,s))||sizesList[0];
 let defLabel=(p.cat=='kids'?'Age: ':'Size: ')+defSize;
 let rl=reviews.filter(r=>r.target==p.name);
 let st=rl.length?'<div class="stars">'+starStr(avgOf(rl))+' <span style="color:#888">'+avgOf(rl).toFixed(1)+' ('+rl.length+')</span></div>':'';
-return '<div class="card" onclick="openDetail(\''+p.name.replace(/'/g,"\\'")+'\')"><img src="'+p.img+'"><div class="info"><h3>'+esc(p.name.toUpperCase())+' '+badge+'</h3>'+st+'<div class="pr">Rs. '+p.price+'</div><button class="add" '+(sold?'disabled':'')+' onclick="event.stopPropagation();addToCart(\''+p.name.replace(/'/g,"\\'")+'\',this,\''+defLabel+', Colour: '+firstColor+'\','+getPrice(p,defSize)+')">'+(sold?'SOLD OUT':'ADD TO CART')+'</button></div></div>';}
+return '<div class="card" onclick="openDetail(\''+p.name.replace(/'/g,"\\'")+'\')"><img src="'+p.img+'"><div class="info"><h3>'+esc(p.name.toUpperCase())+' '+badge+'</h3>'+st+'<div class="pr">'+priceHTML(p,p.price)+'</div><button class="add" '+(sold?'disabled':'')+' onclick="event.stopPropagation();addToCart(\''+p.name.replace(/'/g,"\\'")+'\',this,\''+defLabel+', Colour: '+firstColor+'\','+getPrice(p,defSize)+')">'+(sold?'SOLD OUT':'ADD TO CART')+'</button></div></div>';}
 function openDetail(name){let p=products.find(x=>x.name==name);if(!p)return;
 curProduct=p;curImg=0;
 let isKids=(p.cat=='kids');
@@ -460,7 +466,7 @@ document.getElementById('dAddBtn').disabled=sold;
 document.getElementById('prodRevOk').innerText='';
 renderProductReviews();
 showPage('detail');}
-function updateDetailPrice(){if(!curProduct)return;let pr=getPrice(curProduct,curSize);document.getElementById('dPrice').innerText='Rs. '+pr;document.getElementById('selPrice').innerText='Rs. '+pr;document.getElementById('sizePriceNote').innerText=curProduct.cat=='kids'?'(1-4 Years Rs. '+curProduct.price+', 4-5 Years Rs. '+(curProduct.price+600)+')':'(Small / Medium Rs. '+curProduct.price+', Large Rs. '+(curProduct.price+500)+')';}
+function updateDetailPrice(){if(!curProduct)return;let pr=getPrice(curProduct,curSize);document.getElementById('dPrice').innerHTML=priceHTML(curProduct,pr);document.getElementById('selPrice').innerText='Rs. '+pr;document.getElementById('sizePriceNote').innerText=curProduct.cat=='kids'?'(1-4 Years Rs. '+curProduct.price+', 4-5 Years Rs. '+(curProduct.price+600)+')':'(Small / Medium Rs. '+curProduct.price+', Large Rs. '+(curProduct.price+500)+')';}
 function setDetailImg(i){curImg=i;document.getElementById('dImg1').className=i==0?'on':'';document.getElementById('dImg2').className=i==1?'on':'';document.getElementById('dd0').className=i==0?'on':'';document.getElementById('dd1').className=i==1?'on':'';document.getElementById('dImgLabel').innerText=i==0?'1 / 2 - Complete Look - Swipe for Closer Look →':'2 / 2 - Closer Look - Embroidery / Fabric Detail';}
 function nextDetailImg(){setDetailImg(curImg==0?1:0);}
 function prevDetailImg(){setDetailImg(curImg==0?1:0);}
@@ -474,11 +480,12 @@ function gridHTML(list,emptyMsg){if(loadingProducts)return '<p style="grid-colum
 function render(){
 document.getElementById('homeGrid').innerHTML=gridHTML(products.filter(p=>p.isNew),'No new dresses yet. Coming soon.');
 document.getElementById('newGrid').innerHTML=gridHTML(products.filter(p=>p.isNew),'No new dresses yet. Coming soon.');
+document.getElementById('saleGrid').innerHTML=gridHTML(products.filter(isSale),'No sale items right now. Check back soon!');
 document.getElementById('womenGrid').innerHTML=gridHTML(products.filter(p=>p.cat=='women'&&p.type==womenType),'No dresses in this category yet.');
 document.getElementById('menGrid').innerHTML=gridHTML(products.filter(p=>p.cat=='men'),'No dresses in this category yet.');
 document.getElementById('kidsGrid').innerHTML=gridHTML(products.filter(p=>p.cat=='kids'),'No dresses in this category yet.');}
 function searchProducts(){let q=document.getElementById('searchInput').value.toLowerCase().trim();if(!q)return;
-let f=products.filter(p=>p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)||(p.type&&p.type.includes(q.replace(' ','')))||(p.cat=='women'&&q.includes('woman'))||(p.cat=='kids'&&q.includes('kid'))||String(p.desc||'').toLowerCase().includes(q));
+let f=products.filter(p=>p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)||(p.type&&p.type.includes(q.replace(' ','')))||(p.cat=='women'&&q.includes('woman'))||(p.cat=='kids'&&q.includes('kid'))||(q.includes('sale')&&isSale(p))||String(p.desc||'').toLowerCase().includes(q));
 document.getElementById('searchText').innerText='Results for "'+q+'" - '+f.length+' found';
 document.getElementById('searchGrid').innerHTML=f.length?f.map(cardHTML).join(''):'<p style="grid-column:1/-1">No product found. Try: Women, Men, Kids, Kurti</p>';
 showPage('searchPage');}
